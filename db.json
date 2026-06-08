@@ -1,0 +1,11 @@
+{
+    "properties": [
+        { "id": 1, "title": "Modern Apartment", "price": 120000 },
+        { "id": 2, "title": "Cozy House", "price": 95000 }
+    ],
+    "users": [
+        { "id": 1, "name": "Alice" },
+        { "id": 2, "name": "Bob" }
+    ]
+}
+

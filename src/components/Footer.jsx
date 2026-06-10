@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#020C1B] text-white py-12 border-t border-gray-800">
+    <footer className="bg-[#020C1B] text-white py-8 border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
         
         <div className="rounded-xl p-4">

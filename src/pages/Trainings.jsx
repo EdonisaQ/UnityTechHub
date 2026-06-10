@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 
 export default function Trainings() {
-  // Kurset default
   const defaultCourses = [
     {
       code: "FE-101",
@@ -15,6 +14,7 @@ export default function Trainings() {
         "Write clean, readable JavaScript",
         "Collaborate confidently with Git",
       ],
+      link: "/courses/frontend-basics"
     },
     {
       code: "FE-201",
@@ -28,6 +28,7 @@ export default function Trainings() {
         "Understand large codebases",
         "Work like a junior developer",
       ],
+      link: "/courses/frontend-advanced"
     },
     {
       code: "JS-301",
@@ -41,13 +42,56 @@ export default function Trainings() {
         "Refactor using design patterns",
         "Profile and optimize real apps",
       ],
+      link: "/courses/javascript-advanced"
     },
+    {
+      code: "RE-401",
+      title: "React Development",
+      level: "Intermediate",
+      months: "4 months",
+      price: "65 € / month",
+      description: "Master React, Hooks, and Redux to build scalable applications.",
+      outcomes: [
+        "Build reusable components",
+        "Manage state with Redux",
+        "Deploy production-ready apps",
+      ],
+      link: "/courses/react-development"
+    },
+    {
+      code: "BD-601",
+      title: "Backend with .NET",
+      level: "Advanced",
+      months: "5 months",
+      price: "80 € / month",
+      description: "Learn to build scalable backend systems using .NET and C#.",
+      outcomes: [
+        "Master C# fundamentals and OOP",
+        "Build RESTful APIs with .NET Core",
+        "Integrate databases using Entity Framework",
+        "Implement authentication and authorization",
+        "Deploy and host backend applications"
+      ],
+      link: "/courses/backend-net"
+    },
+    {
+  code: "KD-701",
+  title: "Programming for Kids",
+  level: "Kids",
+  months: "12 months",
+  price: "40 € / month",
+  description: "Fun introduction to programming logic for kids aged 8–12.",
+  outcomes: [
+    "Learn basic coding concepts",
+    "Build simple games",
+    "Develop problem-solving skills",
+  ],
+  link: "/courses/kids-programming"
+}
+
   ];
 
-  // Merr kurset e ruajtura nga Admin (nëse ekzistojnë)
   const savedCourses = JSON.parse(localStorage.getItem("courses")) || [];
-
-  // Bashko kurset default me ato të reja
   const courses = [...defaultCourses, ...savedCourses];
   const [selectedCourse, setSelectedCourse] = useState(courses[0]);
 
@@ -68,8 +112,11 @@ export default function Trainings() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Lista e kurseve */}
-          <div className="space-y-4">
+          <div
+            className={`space-y-4 ${
+              courses.length > 6 ? "max-h-[400px] overflow-y-auto pr-2" : ""
+            }`}
+          >
             {courses.map((course, index) => (
               <div
                 key={index}
@@ -89,8 +136,6 @@ export default function Trainings() {
               </div>
             ))}
           </div>
-
-          {/* Detajet e kursit */}
           {selectedCourse && (
             <div className="bg-[#0B1628] rounded-3xl p-10 shadow-lg border border-[#13232f] hover:shadow-[0_0_25px_rgba(0,191,143,0.25)] transition-all duration-300">
               <h3 className="text-2xl font-bold mb-4">{selectedCourse.title}</h3>
@@ -111,16 +156,18 @@ export default function Trainings() {
               <div className="flex gap-4">
                 <a
                   href="/contact"
-                  className="bg-gray-700 text-white font-semibold px-6 py-2 rounded-md hover:bg-gray-600 transition"
-                >
-                  Ask a question
-                </a>
-                <a
-                  href="/enroll"
                   className="bg-[#00bf8f] text-[#020C1B] font-semibold px-6 py-2 rounded-md hover:bg-[#00dba3] transition"
                 >
                   Enroll now
                 </a>
+                {selectedCourse.link && (
+                  <a
+                    href={selectedCourse.link}
+                    className="bg-gray-700 text-white font-semibold px-6 py-2 rounded-md hover:bg-gray-600 transition"
+                  >
+                    See more →
+                  </a>
+                )}
               </div>
             </div>
           )}

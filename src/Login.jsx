@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -7,16 +7,17 @@ export default function Login() {
   const [showPwd, setShowPwd] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const { code } = useParams(); 
 
   const handleLogin = (e) => {
     e.preventDefault();
 
     if (
       email.trim().toLowerCase() === "edonisaqerimi1@gmail.com" &&
-      password.trim() === "libriimatematikes"
+      password.trim() === "libriimat1"
     ) {
       localStorage.setItem("isLoggedIn", "true");
-      navigate("/pages/Admin"); // tani të çon te /pages/admin
+      navigate(`/${code}/admin`);
     } else {
       setError("Access restricted to authorized email only!");
     }

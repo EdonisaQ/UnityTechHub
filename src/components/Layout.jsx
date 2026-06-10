@@ -6,7 +6,7 @@ export default function Layout() {
   return (
     <>
       <Navbar />
-      <Outlet /> {/* Ky është vendi ku shfaqen faqet */}
+      <Outlet /> 
       <Footer />
     </>
   );

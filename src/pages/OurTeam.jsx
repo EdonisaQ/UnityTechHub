@@ -77,7 +77,6 @@ export default function OurTeam() {
 
   return (
     <main>
-      {/* Div Meet Our Team */}
       <div className="bg-[#041C2E] text-white py-24 px-6">
         <div className="max-w-6xl mx-auto mb-16 text-left">
           <p className="text-[#00bf8f] font-semibold tracking-[0.25em] uppercase mb-4">
@@ -92,7 +91,7 @@ export default function OurTeam() {
         </div>
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Foto majtas */}
+     
           <div className="rounded-[36px] overflow-hidden w-full h-[520px] lg:h-[560px] flex items-center justify-center">
             <img
               src={inst.img}
@@ -101,7 +100,6 @@ export default function OurTeam() {
             />
           </div>
 
-          {/* Teksti djathtas */}
           <div className="space-y-6">
             <h1 className="text-4xl font-extrabold">{inst.name}</h1>
             <p className="text-gray-300 text-lg font-medium">{inst.role}</p>
@@ -130,9 +128,7 @@ export default function OurTeam() {
         </div>
       </div>
 
-{/* Div Coworking */}
 <div className="bg-[#041C2E] text-white py-28 px-8">
-  {/* Header majtas */}
   <div className="max-w-6xl mx-auto mb-20 text-left">
     <p className="text-[#00bf8f] font-semibold tracking-[0.25em] uppercase mb-4">
       Coworking
@@ -148,9 +144,7 @@ export default function OurTeam() {
     </p>
   </div>
 
-  {/* Foto majtas + tekst djathtas */}
   <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-16">
-    {/* Foto majtas */}
     <div className="lg:w-1/2 w-full rounded-3xl overflow-hidden shadow-[0_0_25px_rgba(0,191,143,0.25)] border border-[#1a2a3a]">
       <img
         src="coworking.webp"
@@ -158,8 +152,6 @@ export default function OurTeam() {
         className="w-full h-[480px] object-cover object-center"
       />
     </div>
-
-    {/* Teksti djathtas */}
     <div className="lg:w-1/2 w-full space-y-6">
       <h2 className="text-3xl font-bold text-[#00bf8f] mb-4">Why Choose Us</h2>
       <p className="text-gray-300 text-lg leading-relaxed">
@@ -176,9 +168,7 @@ export default function OurTeam() {
     </div>
   </div>
 
-  {/* Tabela e çmimeve */}
   <div className="max-w-6xl mx-auto mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12">
-    {/* Open Space */}
     <div className="bg-[#0A1422] rounded-3xl p-8 border border-[#1a2a3a] shadow-lg">
       <h2 className="text-2xl font-bold mb-6 text-[#00bf8f]">Open Space Price</h2>
       <ul className="space-y-3 text-gray-300">
@@ -191,7 +181,6 @@ export default function OurTeam() {
       </ul>
     </div>
 
-    {/* Private Space */}
     <div className="bg-[#0A1422] rounded-3xl p-8 border border-[#1a2a3a] shadow-lg">
       <h2 className="text-2xl font-bold mb-6 text-[#00bf8f]">Private Space Price</h2>
       <ul className="space-y-3 text-gray-300">
@@ -205,24 +194,6 @@ export default function OurTeam() {
     </div>
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     </main>
   );
 }
-

@@ -6,13 +6,11 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSent(true);
-    // këtu mund të shtosh logjikën e vërtetë për dërgim (API, email, etj.)
   };
 
   return (
     <div className="bg-gradient-to-br from-[#0B1628] via-[#13232f] to-[#041C2E] text-white py-24 px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 rounded-[36px]">
-        {/* Left side */}
         <div>
           <p className="text-green-400 font-semibold mb-4">CONTACT</p>
           <h1 className="text-5xl font-extrabold leading-tight mb-6">
@@ -62,8 +60,6 @@ export default function Contact() {
             </div>
           </div>
         </div>
-
-        {/* Right side */}
         <div className="bg-[#0B1628] rounded-[36px] p-10 border border-[#13232f] shadow-[0_0_25px_rgba(0,0,0,0.25)]">
           {!sent ? (
             <>

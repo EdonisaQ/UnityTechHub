@@ -1,24 +1,19 @@
-// server/mailer.js
-import nodemailer from "nodemailer";
+// mailer.js
+import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  service: 'gmail',
   auth: {
-    user: "edonisaqerimi1@gmail.com", // kjo mbetet emaili yt
-    pass: process.env.EMAIL_PASS
+    user: 'youremail@gmail.com',
+    pass: 'yourpassword'
   }
 });
 
 export const sendCodeEmail = async (recipient, code) => {
-  try {
-    await transporter.sendMail({
-      from: "edonisaqerimi1@gmail.com",
-      to: recipient, // destinacioni ndryshohet këtu
-      subject: "Kodi i ri",
-      text: `Pershendetje 👋\nKodi i gjeneruar është: ${code}`
-    });
-    console.log("✅ Email u dërgua me sukses!");
-  } catch (error) {
-    console.error("❌ Gabim gjatë dërgimit:", error);
-  }
+  await transporter.sendMail({
+    from: 'youremail@gmail.com',
+    to: recipient,
+    subject: 'Kodi yt i ri',
+    text: `Kodi i gjeneruar është: ${code}`
+  });
 };

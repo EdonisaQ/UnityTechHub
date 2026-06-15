@@ -75,24 +75,32 @@ export default function Trainings() {
       link: "/courses/backend-net"
     },
     {
-  code: "KD-701",
-  title: "Programming for Kids",
-  level: "Kids",
-  months: "12 months",
-  price: "40 € / month",
-  description: "Fun introduction to programming logic for kids aged 8–12.",
-  outcomes: [
-    "Learn basic coding concepts",
-    "Build simple games",
-    "Develop problem-solving skills",
-  ],
-  link: "/courses/kids-programming"
-}
-
+      code: "KD-701",
+      title: "Programming for Kids",
+      level: "Kids",
+      months: "12 months",
+      price: "40 € / month",
+      description: "Fun introduction to programming logic for kids aged 8–12.",
+      outcomes: [
+        "Learn basic coding concepts",
+        "Build simple games",
+        "Develop problem-solving skills",
+      ],
+      link: "/courses/kids-programming"
+    }
   ];
 
+  // Load saved courses from Admin
   const savedCourses = JSON.parse(localStorage.getItem("courses")) || [];
-  const courses = [...defaultCourses, ...savedCourses];
+
+  // Merge + remove duplicates
+  const mergedCourses = [...defaultCourses, ...savedCourses];
+
+  const courses = mergedCourses.filter(
+    (course, index, self) =>
+      index === self.findIndex((c) => c.title === course.title)
+  );
+
   const [selectedCourse, setSelectedCourse] = useState(courses[0]);
 
   useEffect(() => {
@@ -136,6 +144,7 @@ export default function Trainings() {
               </div>
             ))}
           </div>
+
           {selectedCourse && (
             <div className="bg-[#0B1628] rounded-3xl p-10 shadow-lg border border-[#13232f] hover:shadow-[0_0_25px_rgba(0,191,143,0.25)] transition-all duration-300">
               <h3 className="text-2xl font-bold mb-4">{selectedCourse.title}</h3>
@@ -143,12 +152,14 @@ export default function Trainings() {
                 {selectedCourse.code} · {selectedCourse.level} · {selectedCourse.months}
               </p>
               <p className="text-gray-300 mb-6">{selectedCourse.description}</p>
+
               <h4 className="text-[#00bf8f] font-semibold mb-3">You'll leave able to:</h4>
               <ul className="list-disc list-inside text-gray-400 mb-6 space-y-1">
                 {selectedCourse.outcomes?.map((outcome, i) => (
                   <li key={i}>{outcome}</li>
                 ))}
               </ul>
+
               <p className="text-3xl font-extrabold text-[#00bf8f] mb-6">
                 {selectedCourse.price}
               </p>
@@ -160,6 +171,7 @@ export default function Trainings() {
                 >
                   Enroll now
                 </a>
+
                 {selectedCourse.link && (
                   <a
                     href={selectedCourse.link}
